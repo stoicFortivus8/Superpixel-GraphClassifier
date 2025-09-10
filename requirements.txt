@@ -1,0 +1,16 @@
+numpy
+scipy
+scikit-image>=0.22
+scikit-learn
+opencv-python
+pillow
+matplotlib
+pyyaml
+tqdm
+pandas
+torch>=2.1
+torchvision
+torchaudio
+# For torch_geometric, follow official install if wheels fail; the below often works on many setups:
+torch_geometric
+networkx

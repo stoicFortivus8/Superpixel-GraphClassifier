@@ -1,0 +1,25 @@
+# Real dataset config (edit paths)
+seed: 42
+device: "cuda"
+output_dir: "outputs/real"
+log_interval: 50
+epochs: 30
+batch_size: 32
+lr: 0.0007
+model:
+  type: "gin"        # "gcn" or "gin"
+  hidden_dim: 128
+  layers: 4
+  dropout: 0.3
+data:
+  name: "folder"     # folder dataset with class-subfolders of images
+  root: "data/Intel" # e.g., data/Intel or data/EuroSAT
+  num_classes: 6     # set appropriately
+  image_size: 128
+  superpixels: 200
+  compactness: 15.0
+  lbp_radius: 1
+  lbp_npoints: 8
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1

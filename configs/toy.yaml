@@ -1,0 +1,25 @@
+# Minimal toy configuration (procedural blobs)
+seed: 42
+device: "cpu"   # "cuda" if available
+output_dir: "outputs/toy"
+log_interval: 20
+epochs: 5
+batch_size: 16
+lr: 0.001
+model:
+  type: "gcn"         # "gcn" or "gin"
+  hidden_dim: 64
+  layers: 3
+  dropout: 0.2
+data:
+  name: "toy"
+  num_classes: 2
+  num_samples: 400
+  image_size: 96
+  superpixels: 120
+  compactness: 10.0
+  lbp_radius: 1
+  lbp_npoints: 8
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
