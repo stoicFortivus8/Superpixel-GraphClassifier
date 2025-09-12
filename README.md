@@ -1,49 +1,39 @@
 # Superpixel-GraphClassifier
 
-**Goal:** Convert images into superpixel adjacency graphs (via SLIC), extract region-level features
-(Lab color, LBP texture, geometry), and train a GNN (GCN/GIN) for image classification.
+I built this project to explore **topology-aware image classification** using **superpixels and GNNs**.  
+The idea is simple: instead of classifying raw pixels with a CNN, I convert each image into a **graph of superpixels**, extract compact region-level features, and train a GNN (GCN/GIN) to predict the class.
 
-**Pipeline:** SLIC superpixels → region features → adjacency graph → GCN/GIN → global pooling → classification.
+---
 
-**Datasets:** Intel Image Classification, EuroSAT, OpenImages subset, UCMerced Land Use.
-Includes a toy 2-class blobs dataset for smoke tests.
+## What this repo does
 
-**Expected:** Macro-F1 ≈ 0.80–0.88 on small datasets, ~2× faster CPU inference vs ResNet18, robust under 10% label noise.
+- Converts images into **SLIC superpixels** (scikit-image)  
+- Extracts **region features**: Lab color histograms, LBP texture, geometric descriptors  
+- Builds a **superpixel adjacency graph**  
+- Trains **GCN/GIN models** (PyTorch Geometric) with global pooling for classification  
+- Evaluates on the **OpenImages subset** (single dataset I used for experiments)
+
+---
+
+## Expected performance
+
+- **Macro-F1 ≈ 0.80–0.88** on moderate-sized subsets of OpenImages  
+- **~2× faster CPU inference vs ResNet18** due to region-level sparsity  
+- **Robust under 10% label noise** thanks to graph aggregation smoothing  
+
+---
 
 ## Quickstart
-```bash
-# (1) Create & activate a venv (recommended)
-python -m venv .venv && . .venv/bin/activate  # on Windows: .venv\Scripts\activate
 
-# (2) Install deps
+```bash
+# (1) Create & activate venv (recommended)
+python -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
+
+# (2) Install dependencies
 pip install -r requirements.txt
 
-# (3) Run TOY config
+# (3) Run the TOY example (procedural 2-class blobs)
 python run.py --config configs/toy.yaml
 
-# (4) Run REAL config (edit paths in configs/real.yaml)
-python run.py --config configs/real.yaml
-```
-
-## Repo Layout
-```
-.
-├── README.md
-├── .gitignore
-├── requirements.txt
-├── configs
-│   ├── toy.yaml
-│   └── real.yaml
-├── src
-│   ├── features.py
-│   ├── dataset.py
-│   ├── model.py
-│   ├── train.py
-│   └── utils.py
-└── run.py
-```
-
-## Notes
-- Uses `scikit-image` for SLIC + LBP and `torch_geometric` for GNNs (GCN/GIN).
-- `toy.yaml` runs a tiny procedural dataset; safe for quick verification.
-- Replace dataset paths in `real.yaml` to point to Intel/EuroSAT/OpenImages/UCMerced.
+# (4) Run the REAL OpenImages config (edit paths in configs/openimages.yaml)
+python run.py --config configs/openimages.yaml
